@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="230" viewBox="0 0 240 230">
+<rect width="240" height="230" fill="#451e28"/>
+<g fill="none" stroke="#f3cda5"><rect x="5" y="5" width="230" height="220" rx="8"/><rect x="10" y="10" width="220" height="210" rx="6" opacity=".58"/>
+<path d="M22 51V23h28m140 0h28v28M22 179v28h28m140 0h28v-28M32 141h176m-150 52h124" opacity=".7"/>
+<ellipse cx="120" cy="88" rx="63" ry="48" stroke-dasharray="2 3" opacity=".6"/><path d="M63 104q12-23 23 0t23 0 23 0 23 0 23 0M120 95V54l29-7v46m0 0c-18-9-24 13-9 10q8-1 9-10m-29 2c-18-9-24 13-9 10q8-1 9-10" stroke-width="1.7"/></g>
+<g fill="#f3cda5" text-anchor="middle" font-family="Georgia, serif"><text x="120" y="32" font-size="9" letter-spacing="2">O₂ BREWING CO.</text><text x="120" y="168" font-size="22">БРОСТОВ</text><text x="120" y="184" font-size="8" letter-spacing="1.6">SALES &amp; SOUL</text><text x="120" y="208" font-size="9" letter-spacing="2">PRIVATE RESERVE</text></g></svg>
