@@ -56,10 +56,66 @@ function renderHome() {
     <span><strong>${edition.title}</strong><small>${edition.name} · ${edition.edition}</small></span></a>`).join('');
 }
 
+function originalSilhouette() {
+  return `<span class="original-silhouette" aria-hidden="true"></span>`;
+}
+
+function originalCard(edition, heading = 'h3') {
+  const drink = window.originals[edition.id];
+  const specs = [
+    ['Пивоварня', drink.brewery], ['Место производства', drink.place],
+    ['Стиль', drink.style], ['Крепость', drink.abv], ['Объём', drink.volume],
+    ['Начальная плотность', drink.gravity], ['Расчётная горечь', drink.ibu]
+  ];
+  return `<article class="original-card" ${theme(edition)}>
+    <div class="original-art">${drink.photo
+      ? `<img loading="lazy" decoding="async" src="${base}${drink.photo}" alt="Оригинальная бутылка ${drink.title}">`
+      : originalSilhouette() + '<p>Фото бутылки готовится</p>'}</div>
+    <div class="original-copy">
+      <${heading}>${drink.title}</${heading}>
+      ${drink.russian ? `<p class="original-russian">${drink.russian}</p>` : ''}
+      <dl class="original-specs">${specs.filter(([, value]) => value).map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>
+      <p><strong>Вкус</strong> ${drink.taste}</p>
+      <p><strong>История</strong> ${drink.history}</p>
+      <p><strong>Рецептура</strong> ${drink.recipe}</p>
+      <p class="original-sources">${drink.sources.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`).join('')}</p>
+    </div>
+  </article>`;
+}
+
+function originalReveal(edition) {
+  return `<section class="letter original-reveal" ${theme(edition)} aria-labelledby="inside-heading">
+    <h2 id="inside-heading">Что скрывается внутри?</h2>
+    <details class="original-disclosure">
+      <summary>${originalSilhouette()}<span class="button"><span class="original-show">Раскрыть оригинал</span><span class="original-hide">Свернуть оригинал</span></span></summary>
+      ${originalCard(edition)}
+    </details>
+  </section>`;
+}
+
+function finalExtras() {
+  return `<section class="letter cinema" aria-labelledby="cinema-title">
+    <p class="eyebrow">O2 PRIVATE CINEMA</p>
+    <h2 id="cinema-title">2026. Особая выдержка</h2>
+    <video controls playsinline preload="none" width="720" height="1280" aria-label="Новогодний фильм «2026. Особая выдержка»">
+      <source src="${base}assets/o2-v2.mp4" type="video/mp4">
+      Ваш браузер не поддерживает встроенное видео.
+    </video>
+    <a class="button" href="#originals">Открыть O2 ORIGINALS</a>
+  </section>
+  <section class="letter originals-collection" id="originals" aria-labelledby="originals-title">
+    <p class="eyebrow">O2 ORIGINALS</p>
+    <h2 id="originals-title">Истинные рецепты</h2>
+    <p>O2 Brewing Company — шуточный новогодний проект. Напитки выпустили указанные пивоварни.</p>
+    <div class="originals-grid">${collection.map((item) => originalCard(item)).join('')}</div>
+  </section>`;
+}
+
 function renderEdition(edition) {
   document.title = `${edition.title} — O2 Brewing Company`;
   byId('edition').innerHTML = `<div class="identity"><span aria-hidden="true">✦</span> Экземпляр № ${edition.number} · ${edition.name} идентифицирован</div>
     ${dossier(edition)}
+    ${originalReveal(edition)}
     <section class="letter secret"><p class="eyebrow">ФРАГМЕНТ КОМАНДНОЙ ФОРМУЛЫ</p><h2>${edition.ingredient}</h2>
     <details><summary>Открыть четырёхзначный код</summary><p class="lead">${edition.code}</p>
     <a class="button" href="${base}quest/?code=${encodeURIComponent(edition.code)}">Взять код в лабораторию</a></details></section>`;
@@ -115,7 +171,8 @@ function renderQuest() {
             <p>Спасибо вам за совместную работу, поддержку и юмор. Пусть в новом году будет больше времени на то, что любите, и больше поводов собраться вместе. За команду O₂!</p>
             <button class="tone" id="reset" type="button">Собрать формулу заново</button>
           </div>
-        </section>`;
+        </section>
+        ${finalExtras()}`;
       byId('complete').addEventListener('click', () => {
         byId('team-toast').hidden = false;
         byId('complete').hidden = true;
@@ -190,3 +247,4 @@ if (page === 'ksenia') {
     byId('revision-status').textContent = `Финальная версия, правка № ${revision}. ${variant.name}.`;
   });
 }
+
