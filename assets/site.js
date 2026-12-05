@@ -72,6 +72,7 @@ function originalCard(edition, heading = 'h3') {
       ? `<img loading="lazy" decoding="async" src="${base}${drink.photo}" alt="Оригинальная бутылка ${drink.title}">`
       : originalSilhouette() + '<p>Фото бутылки готовится</p>'}</div>
     <div class="original-copy">
+      <p class="eyebrow original-recipient">Для ${{sensei: 'Дениса', roman: 'Романа', ksenia: 'Ксюши', kirill: 'Кирилла'}[edition.id]}</p>
       <${heading}>${drink.title}</${heading}>
       ${drink.russian ? `<p class="original-russian">${drink.russian}</p>` : ''}
       <dl class="original-specs">${specs.filter(([, value]) => value).map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>
