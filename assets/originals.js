@@ -2,7 +2,7 @@
 
 window.originals = {
   sensei: {
-    photo: 'assets/originals/sensei.webp',
+    photo: 'assets/originals/sensei.webp?v=2',
     title: 'Jaws «Атомная прачечная»',
     brewery: 'Jaws Brewery',
     place: 'Россия, Свердловская область, посёлок Белоярский',
@@ -16,7 +16,7 @@ window.originals = {
     sources: [['Jaws · о сорте', 'https://jawsbeer.ru/atomnaya-prachechnaya'], ['Jaws · пивоварня', 'https://jawsbeer.ru/contact']]
   },
   roman: {
-    photo: 'assets/originals/roman.webp',
+    photo: 'assets/originals/roman.webp?v=2',
     title: 'Jaws APA',
     brewery: 'Jaws Brewery',
     place: 'Россия, Свердловская область, посёлок Белоярский',
@@ -30,7 +30,7 @@ window.originals = {
     sources: [['Jaws · о сорте', 'https://jawsbeer.ru/jawsapa'], ['Jaws · пивоварня', 'https://jawsbeer.ru/contact']]
   },
   ksenia: {
-    photo: 'assets/originals/ksenia.webp',
+    photo: 'assets/originals/ksenia.webp?v=2',
     title: 'Rodenbach Fruitage',
     brewery: 'Rodenbach',
     place: 'Бельгия, Руселаре, Западная Фландрия',
@@ -41,7 +41,7 @@ window.originals = {
     sources: [['Rodenbach · описание Fruitage', 'https://www.rodenbach.be/content/dam/rodenbach/het-foederhuis/Foederhuis%20Menu%20-%20ENG.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/Foederhuis%20Menu%20-%20ENG.pdf#page=3'], ['Royal Swinkels · история', 'https://royalswinkels.com/en/portfolio/malthouses-and-breweries/brasserie-rodenbach']]
   },
   kirill: {
-    photo: 'assets/originals/kirill.webp',
+    photo: 'assets/originals/kirill.webp?v=2',
     title: 'Bruegel Amber Ale',
     russian: 'Брейгель',
     brewery: 'Van Steenberge',
