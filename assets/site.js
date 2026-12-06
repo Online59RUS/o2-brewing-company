@@ -99,7 +99,7 @@ function finalExtras() {
     <p class="eyebrow">O2 PRIVATE CINEMA</p>
     <h2 id="cinema-title">2026. Особая выдержка</h2>
     <video controls playsinline preload="none" width="720" height="1280" aria-label="Новогодний фильм «2026. Особая выдержка»">
-      <source src="${base}assets/o2-v2.mp4" type="video/mp4">
+      <source src="${base}assets/o2-v2-aiden.mp4" type="video/mp4">
       Ваш браузер не поддерживает встроенное видео.
     </video>
     <a class="button" href="#originals">Открыть O2 ORIGINALS</a>
